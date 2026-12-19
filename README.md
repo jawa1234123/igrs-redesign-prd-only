@@ -1,6 +1,6 @@
 # IGRS Redesign — Direktori Rating Game Indonesia (PRD Only)
 
-> **Pendekatan:** PRD Only (tanpa design system, komponen UI kustom, atau UX skill tambahan — menggunakan CSS minimal bawaan browser sebagai baseline perbandingan).
+> **Pendekatan:** PRD Only (tanpa file UX skill atau design-system terpisah), dengan antarmuka bersih dan rapi menggunakan Google Fonts `Inter`, header gradasi biru tua, kontainer kartu putih, dan tabel responsif.
 
 ---
 
@@ -21,17 +21,17 @@
 1. **Gamer**
    - Ingin mengecek klasifikasi usia, platform rilis, dan alasan penetapan rating suatu gim dengan cepat.
 2. **Orang Tua / Wali**
-   - Ingin memastikan gim yang dimainkan anak sesuai dengan batas usia (`SU`, `3+`, `7+`, `13+`, `18+`) serta memahami alasan rating kontennya.
+   - Ingin memastikan gim yang dimainkan anak sesuai dengan batas usia (`SU`, `3+`, `7+`, `13+`, `18+`) serta memahami alasan penetapan rating kontennya.
 
 ---
 
 ## 3. Spesifikasi 5 Layar Utama (PRD)
 
-1. **Beranda** — Halaman utama direktori IGRS berisi ringkasan portal dan akses langsung ke pencarian serta daftar gim.
-2. **Search Autocomplete** — Pada implementasi *PRD Only* ini disederhanakan menjadi pencarian teks manual (pengguna menekan tombol **Cari** untuk menjalankan filter `LIKE` SQL / filter array JS).
-3. **Daftar Permainan** — Tabel HTML polos berisi kolom **Judul**, **Developer**, **Tahun**, **Platform**, **Rating**, dan **Alasan**; menampilkan teks `"Data tidak ditemukan."` bila hasil kosong.
-4. **Detail & Rating** — Informasi klasifikasi usia (`SU`, `3+`, `7+`, `13+`, `18+`) dan alasan penetapan rating (`rating_reason`) yang tersaji langsung pada baris tabel direktori.
-5. **Edukasi Rating** — Penjelasan ringkas kategori usia IGRS pada dokumen/konten pendukung tanpa halaman edukasi terstruktur tambahan.
+1. **Beranda** — Halaman utama direktori dengan navbar `IGRS Direktori`, header gradasi biru tua, dan akses langsung ke pencarian serta daftar gim.
+2. **Search Autocomplete** — Pada cakupan *PRD Only* ini diimplementasikan sebagai pencarian teks manual menggunakan tombol **Cari** (query `LIKE` di PHP / `.includes()` di JS) dan tombol **Reset** tanpa live autocomplete dropdown atau fuzzy matching.
+3. **Daftar Permainan** — Tabel responsif berisi kolom **Judul**, **Developer**, **Tahun**, **Platform** (tag kecil), **Rating** (badge warna), dan **Alasan**; menampilkan empty state *"Data tidak ditemukan. Coba kata kunci lain atau klik Reset."* jika hasil kosong.
+4. **Detail & Rating** — Informasi rating usia (`SU`, `3+`, `7+`, `13+`, `18+`) dan alasan penetapan rating (`rating_reason`) yang tersaji langsung pada baris tabel direktori.
+5. **Edukasi Rating** — Terbatas pada deskripsi singkat tujuan portal dan alasan rating di tiap baris tanpa modal atau halaman edukasi terstruktur tambahan.
 
 ---
 
@@ -44,7 +44,7 @@ igrs-redesign-prd-only/
 ├── public/
 │   └── index.php            # Aplikasi PHP Native (PDO + fallback array)
 ├── .gitignore               # Abaikan .env, .DS_Store, dan log lokal
-├── CHANGELOG.md             # Riwayat perubahan versi
+├── CHANGELOG.md             # Riwayat perubahan versi (v1.1.0)
 ├── index.html               # Versi statis GitHub Pages (data array JS)
 └── README.md                # Dokumen PRD & panduan menjalankan
 ```
@@ -69,4 +69,4 @@ igrs-redesign-prd-only/
 3. Pada bagian **Build and deployment**:
    - **Source:** `Deploy from a branch`
    - **Branch:** `main` dan folder `/ (root)`
-4. Klik **Save** dan tunggu proses build selesai. Situs statis (`index.html`) akan aktif di `https://USERNAME.github.io/igrs-redesign-prd-only/`.
+4. Klik **Save** dan tunggu 1–2 menit hingga situs statis (`index.html`) aktif di `https://USERNAME.github.io/igrs-redesign-prd-only/`.
