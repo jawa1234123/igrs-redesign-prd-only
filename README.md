@@ -1,40 +1,37 @@
-# IGRS Redesign — Portal Direktori Klasifikasi Gim Indonesia (PRD Only)
+# IGRS Redesign — Direktori Rating Game Indonesia (PRD Only)
 
-> **Pendekatan:** PRD Only (tanpa design system, komponen UI kustom, atau UX skill tambahan — menggunakan tampilan HTML polos dengan styling minimal bawaan browser sebagai baseline perbandingan).
+> **Pendekatan:** PRD Only (tanpa design system, komponen UI kustom, atau UX skill tambahan — menggunakan CSS minimal bawaan browser sebagai baseline perbandingan).
 
 ---
 
-## 1. Deskripsi Proyek
+## 1. Tujuan & Deskripsi Proyek
 
-**IGRS Redesign** adalah prototipe portal web direktori klasifikasi usia gim (*Indonesia Game Rating System* / `igrs.id`) berbasis **PHP Native + MySQL (PDO)** yang kompatibel dengan lingkungan **Laragon**. Proyek ini menyediakan pencarian dan penelusuran informasi rating usia permainan video (`SU`, `3+`, `7+`, `13+`, `18+`) beserta alasan penetapan rating, deskriptor konten, pengembang, penerbit, dan platform yang didukung.
+**IGRS Redesign** adalah aplikasi web direktori klasifikasi usia permainan video (*Indonesia Game Rating System* / `igrs.id`) dalam Bahasa Indonesia. Proyek ini menyediakan:
+- Versi dinamis **PHP Native + MySQL (PDO)** (`public/index.php`) dengan fallback array data otomatis untuk dijalankan di **Laragon**.
+- Versi statis **HTML + JavaScript** (`index.html`) dengan tampilan dan fitur identik untuk dideploy langsung ke **GitHub Pages**.
 
-### Link Website (Placeholder)
-- **URL Lokal (Laragon):** `http://igrs-redesign-prd-only.test` atau `http://localhost/igrs-redesign-prd-only/public/`
-- **URL Produksi (Placeholder):** `https://igrs.id` *(placeholder)*
+### Link Live Website (Placeholder)
+- **GitHub Pages:** `https://USERNAME.github.io/igrs-redesign-prd-only/`
+- **Lokal (Laragon):** `http://localhost/igrs-redesign-prd-only/public/`
 
 ---
 
 ## 2. Target Pengguna
 
 1. **Gamer**
-   - Ingin memeriksa klasifikasi usia, platform rilis, genre, serta deskriptor konten suatu gim dengan cepat sebelum membeli atau mengunduh.
+   - Ingin mengecek klasifikasi usia, platform rilis, dan alasan penetapan rating suatu gim dengan cepat.
 2. **Orang Tua / Wali**
-   - Ingin memastikan gim yang dimainkan anak sesuai dengan batas usia (`SU`, `3+`, `7+`, `13+`, `18+`) dan memahami alasan penetapan rating (misalnya kekerasan, interaksi daring, atau transaksi dalam gim).
+   - Ingin memastikan gim yang dimainkan anak sesuai dengan batas usia (`SU`, `3+`, `7+`, `13+`, `18+`) serta memahami alasan rating kontennya.
 
 ---
 
-## 3. Spesifikasi Fitur (5 Layar Utama dalam PRD)
+## 3. Spesifikasi 5 Layar Utama (PRD)
 
-1. **Beranda**
-   - Menampilkan ringkasan portal direktori IGRS, kolom pencarian cepat, serta akses langsung ke daftar permainan dan ringkasan klasifikasi usia.
-2. **Search Autocomplete**
-   - Pencarian judul gim, pengembang, penerbit, atau genre. Pada implementasi *PRD Only* baseline ini, pencarian menggunakan input teks standar, tombol **Cari**, dan query SQL `LIKE` manual ke database (atau filter array fallback jika database belum di-import).
-3. **Daftar Permainan**
-   - Menampilkan seluruh atau hasil filter daftar permainan dalam bentuk tabel HTML polos berisi kolom: judul, pengembang/penerbit, tahun rilis, genre, platform, kategori usia, deskriptor, dan alasan rating.
-4. **Detail & Rating**
-   - Menampilkan informasi detail setiap gim termasuk klasifikasi usia (`SU`, `3+`, `7+`, `13+`, `18+`), deskriptor konten, serta `rating_reason` yang menjelaskan pertimbangan rating.
-5. **Edukasi Rating**
-   - Penjelasan ringkas mengenai 5 kategori usia IGRS (`SU` - Semua Umur, `3+`, `7+`, `13+`, `18+`) sebagai panduan bagi orang tua dan pemain.
+1. **Beranda** — Halaman utama direktori IGRS berisi ringkasan portal dan akses langsung ke pencarian serta daftar gim.
+2. **Search Autocomplete** — Pada implementasi *PRD Only* ini disederhanakan menjadi pencarian teks manual (pengguna menekan tombol **Cari** untuk menjalankan filter `LIKE` SQL / filter array JS).
+3. **Daftar Permainan** — Tabel HTML polos berisi kolom **Judul**, **Developer**, **Tahun**, **Platform**, **Rating**, dan **Alasan**; menampilkan teks `"Data tidak ditemukan."` bila hasil kosong.
+4. **Detail & Rating** — Informasi klasifikasi usia (`SU`, `3+`, `7+`, `13+`, `18+`) dan alasan penetapan rating (`rating_reason`) yang tersaji langsung pada baris tabel direktori.
+5. **Edukasi Rating** — Penjelasan ringkas kategori usia IGRS pada dokumen/konten pendukung tanpa halaman edukasi terstruktur tambahan.
 
 ---
 
@@ -43,31 +40,33 @@
 ```text
 igrs-redesign-prd-only/
 ├── database/
-│   └── igrs_redesign.sql    # Skema tabel `games` dan data sampel awal
+│   └── igrs_redesign.sql    # Skema tabel `games` dan 10 data sampel gim
 ├── public/
-│   └── index.php            # Aplikasi PHP Native satu file (PDO + fallback array)
+│   └── index.php            # Aplikasi PHP Native (PDO + fallback array)
+├── .gitignore               # Abaikan .env, .DS_Store, dan log lokal
 ├── CHANGELOG.md             # Riwayat perubahan versi
-└── README.md                # Dokumen PRD & panduan instalasi
+├── index.html               # Versi statis GitHub Pages (data array JS)
+└── README.md                # Dokumen PRD & panduan menjalankan
 ```
 
 ---
 
-## 5. Cara Menjalankan di Laragon
+## 5. Cara Menjalankan di Laragon (PHP + MySQL)
 
-1. **Letakkan Proyek di Direktori Web Laragon**
-   - Pastikan folder proyek berada di `D:\laragon\www\igrs-redesign-prd-only` (atau direktori `www` Laragon Anda).
-2. **Jalankan Laragon**
-   - Buka aplikasi Laragon lalu klik **Start All** untuk mengaktifkan Apache/Nginx dan MySQL.
-3. **Import Database MySQL**
-   - Buka **HeidiSQL** / **phpMyAdmin** dari Laragon (atau via terminal MySQL).
-   - Buat database baru bernama `igrs_redesign` (atau langsung jalankan file SQL karena skema sudah menyertakan `CREATE DATABASE IF NOT EXISTS`).
-   - Import file `database/igrs_redesign.sql`.
-   - *(Opsional)* Jika database belum di-import, aplikasi di `public/index.php` tetap dapat berjalan menggunakan **fallback array data** bawaan.
-4. **Konfigurasi Koneksi (Jika Diperlukan)**
-   - Secara default `public/index.php` menggunakan kredensial standar Laragon:
-     - Host: `127.0.0.1`
-     - Database: `igrs_redesign`
-     - User: `root`
-     - Password: *(kosong)*
-5. **Akses Melalui Browser**
-   - Buka `http://localhost/igrs-redesign-prd-only/public/` atau `http://igrs-redesign-prd-only.test/public/` (sesuai konfigurasi virtual host Laragon).
+1. Letakkan folder proyek di `D:\laragon\www\igrs-redesign-prd-only`.
+2. Buka **Laragon** lalu klik **Start All** (Apache/Nginx dan MySQL).
+3. Buka **HeidiSQL** atau **phpMyAdmin**, lalu import file `database/igrs_redesign.sql` (skema sudah menyertakan `CREATE DATABASE IF NOT EXISTS igrs_redesign`).
+   - *Catatan:* Jika database belum di-import, `public/index.php` tetap berjalan menggunakan **fallback array** bawaan.
+4. Buka browser dan akses:
+   `http://localhost/igrs-redesign-prd-only/public/`
+
+---
+
+## 6. Cara Deploy ke GitHub Pages
+
+1. Push seluruh isi repositori ke GitHub (branch `main`).
+2. Buka repositori di GitHub → masuk ke menu **Settings** → **Pages**.
+3. Pada bagian **Build and deployment**:
+   - **Source:** `Deploy from a branch`
+   - **Branch:** `main` dan folder `/ (root)`
+4. Klik **Save** dan tunggu proses build selesai. Situs statis (`index.html`) akan aktif di `https://USERNAME.github.io/igrs-redesign-prd-only/`.

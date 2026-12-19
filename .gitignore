@@ -1,0 +1,13 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# macOS & OS files
+.DS_Store
+Thumbs.db
+
+# Local logs & temporary files
+*.log
+logs/
+tmp/
