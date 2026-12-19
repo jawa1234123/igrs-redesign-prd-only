@@ -1,7 +1,7 @@
 <?php
 /**
- * Portal Direktori IGRS (Indonesia Game Rating System) - PRD Only
- * PHP Native + MySQL (PDO) dengan fallback array data dan tampilan HTML polos.
+ * Direktori Rating Game IGRS (Indonesia Game Rating System - igrs.id)
+ * Pendekatan PRD Only: PHP Native + MySQL (PDO) dengan fallback array otomatis.
  */
 
 $dbHost = '127.0.0.1';
@@ -26,6 +26,34 @@ $fallbackGames = [
     ],
     [
         'id' => 2,
+        'slug' => 'resident-evil-village',
+        'title' => 'Resident Evil Village',
+        'developer' => 'Capcom',
+        'publisher' => 'Capcom',
+        'release_year' => 2021,
+        'genre' => 'Survival Horror',
+        'platforms' => 'PC, PlayStation 5, PlayStation 4, Xbox Series X/S, Xbox One',
+        'age_rating' => '18+',
+        'rating_reason' => 'Menampilkan kekerasan brutal, darah, horor psikologis, dan bahasa kasar dewasa.',
+        'descriptors' => 'Kekerasan Intens, Darah & Gore, Bahasa Kasar',
+        'cover_color' => '#3b2322',
+    ],
+    [
+        'id' => 3,
+        'slug' => 'resident-evil-2-remake',
+        'title' => 'Resident Evil 2 Remake',
+        'developer' => 'Capcom',
+        'publisher' => 'Capcom',
+        'release_year' => 2019,
+        'genre' => 'Survival Horror',
+        'platforms' => 'PC, PlayStation 5, PlayStation 4, Xbox Series X/S, Xbox One',
+        'age_rating' => '18+',
+        'rating_reason' => 'Mengandung adegan gore eksplisit, kekerasan senjata, dan suasana horor intens.',
+        'descriptors' => 'Kekerasan Eksplisit, Darah & Gore, Horor',
+        'cover_color' => '#2f1e1e',
+    ],
+    [
+        'id' => 4,
         'slug' => 'genshin-impact',
         'title' => 'Genshin Impact',
         'developer' => 'HoYoverse',
@@ -39,7 +67,7 @@ $fallbackGames = [
         'cover_color' => '#2b4c7e',
     ],
     [
-        'id' => 3,
+        'id' => 5,
         'slug' => 'valorant',
         'title' => 'VALORANT',
         'developer' => 'Riot Games',
@@ -53,9 +81,9 @@ $fallbackGames = [
         'cover_color' => '#8c2d38',
     ],
     [
-        'id' => 4,
-        'slug' => 'mobile-legends-bang-bang',
-        'title' => 'Mobile Legends: Bang Bang',
+        'id' => 6,
+        'slug' => 'mobile-legends',
+        'title' => 'Mobile Legends',
         'developer' => 'Moonton',
         'publisher' => 'Moonton',
         'release_year' => 2016,
@@ -67,7 +95,7 @@ $fallbackGames = [
         'cover_color' => '#1f3a60',
     ],
     [
-        'id' => 5,
+        'id' => 7,
         'slug' => 'minecraft',
         'title' => 'Minecraft',
         'developer' => 'Mojang Studios',
@@ -81,7 +109,7 @@ $fallbackGames = [
         'cover_color' => '#3b6e3b',
     ],
     [
-        'id' => 6,
+        'id' => 8,
         'slug' => 'stardew-valley',
         'title' => 'Stardew Valley',
         'developer' => 'ConcernedApe',
@@ -95,7 +123,7 @@ $fallbackGames = [
         'cover_color' => '#5d7a3a',
     ],
     [
-        'id' => 7,
+        'id' => 9,
         'slug' => 'paw-patrol-on-a-roll',
         'title' => 'PAW Patrol: On a Roll!',
         'developer' => 'Torus Games',
@@ -109,21 +137,7 @@ $fallbackGames = [
         'cover_color' => '#3a6ea5',
     ],
     [
-        'id' => 8,
-        'slug' => 'a-space-for-the-unbound',
-        'title' => 'A Space for the Unbound',
-        'developer' => 'Mojiken Studio',
-        'publisher' => 'Toge Productions',
-        'release_year' => 2023,
-        'genre' => 'Adventure Narrative',
-        'platforms' => 'PC, PlayStation 5, PlayStation 4, Xbox Series X/S, Nintendo Switch',
-        'age_rating' => '13+',
-        'rating_reason' => 'Mengangkat tema kesehatan mental, perundungan remaja, dan konflik emosional ringan.',
-        'descriptors' => 'Tema Emosional Remaja, Kekerasan Ringan',
-        'cover_color' => '#6c4f70',
-    ],
-    [
-        'id' => 9,
+        'id' => 10,
         'slug' => 'tetris-effect-connected',
         'title' => 'Tetris Effect: Connected',
         'developer' => 'Monstars, Resonair',
@@ -136,29 +150,11 @@ $fallbackGames = [
         'descriptors' => 'Tanpa Konten Sensitif',
         'cover_color' => '#222a42',
     ],
-    [
-        'id' => 10,
-        'slug' => 'grand-theft-auto-v',
-        'title' => 'Grand Theft Auto V',
-        'developer' => 'Rockstar North',
-        'publisher' => 'Rockstar Games',
-        'release_year' => 2013,
-        'genre' => 'Action Adventure',
-        'platforms' => 'PC, PlayStation 5, PlayStation 4, Xbox Series X/S, Xbox One',
-        'age_rating' => '18+',
-        'rating_reason' => 'Mengandung kekerasan eksplisit, kriminalitas, bahasa kasar berat, dan konten dewasa.',
-        'descriptors' => 'Kekerasan Eksplisit, Bahasa Kasar, Konten Dewasa, Pembelian Dalam Gim',
-        'cover_color' => '#334d3b',
-    ],
 ];
 
 $keyword = isset($_GET['q']) ? trim((string) $_GET['q']) : '';
-$selectedSlug = isset($_GET['slug']) ? trim((string) $_GET['slug']) : '';
-
 $games = [];
-$selectedGame = null;
 $dataSource = 'MySQL (PDO)';
-$dbError = '';
 
 try {
     $dsn = "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4";
@@ -170,13 +166,12 @@ try {
     if ($keyword !== '') {
         $like = '%' . $keyword . '%';
         $stmt = $pdo->prepare(
-            'SELECT * FROM games
+            'SELECT title, developer, release_year, platforms, age_rating, rating_reason
+             FROM games
              WHERE title LIKE :q1
                 OR developer LIKE :q2
-                OR publisher LIKE :q3
-                OR genre LIKE :q4
-                OR platforms LIKE :q5
-                OR age_rating LIKE :q6
+                OR platforms LIKE :q3
+                OR age_rating LIKE :q4
              ORDER BY id ASC'
         );
         $stmt->execute([
@@ -184,23 +179,18 @@ try {
             ':q2' => $like,
             ':q3' => $like,
             ':q4' => $like,
-            ':q5' => $like,
-            ':q6' => $like,
         ]);
         $games = $stmt->fetchAll();
     } else {
-        $stmt = $pdo->query('SELECT * FROM games ORDER BY id ASC');
+        $stmt = $pdo->query(
+            'SELECT title, developer, release_year, platforms, age_rating, rating_reason
+             FROM games
+             ORDER BY id ASC'
+        );
         $games = $stmt->fetchAll();
     }
-
-    if ($selectedSlug !== '') {
-        $detailStmt = $pdo->prepare('SELECT * FROM games WHERE slug = :slug LIMIT 1');
-        $detailStmt->execute([':slug' => $selectedSlug]);
-        $selectedGame = $detailStmt->fetch() ?: null;
-    }
 } catch (PDOException $e) {
-    $dataSource = 'Fallback Array PHP (Database belum terhubung / belum di-import)';
-    $dbError = $e->getMessage();
+    $dataSource = 'Fallback Array (Database belum di-import)';
 
     if ($keyword !== '') {
         $needle = mb_strtolower($keyword, 'UTF-8');
@@ -208,8 +198,6 @@ try {
             $haystack = mb_strtolower(
                 $game['title'] . ' ' .
                 $game['developer'] . ' ' .
-                $game['publisher'] . ' ' .
-                $game['genre'] . ' ' .
                 $game['platforms'] . ' ' .
                 $game['age_rating'],
                 'UTF-8'
@@ -218,15 +206,6 @@ try {
         }));
     } else {
         $games = $fallbackGames;
-    }
-
-    if ($selectedSlug !== '') {
-        foreach ($fallbackGames as $item) {
-            if ($item['slug'] === $selectedSlug) {
-                $selectedGame = $item;
-                break;
-            }
-        }
     }
 }
 
@@ -240,160 +219,68 @@ function e(string $value): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IGRS - Portal Direktori Klasifikasi Gim (PRD Only)</title>
+    <title>Direktori Rating Game IGRS (igrs.id)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 12px;
+        }
+        th, td {
+            border: 1px solid #000000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+    </style>
 </head>
 <body>
-    <h1>Indonesia Game Rating System (IGRS) - Portal Direktori</h1>
-    <p>Versi prototipe <strong>PRD Only</strong> (tampilan HTML polos bawaan browser).</p>
-    <p><strong>Sumber Data:</strong> <?= e($dataSource) ?></p>
-    <?php if ($dbError !== ''): ?>
-        <p><small>Info koneksi DB: <?= e($dbError) ?></small></p>
-    <?php endif; ?>
+    <h1>Direktori Rating Game IGRS (igrs.id)</h1>
+    <p>Indonesia Game Rating System - Versi PRD Only</p>
+    <p><small>Sumber data: <?= e($dataSource) ?></small></p>
 
-    <hr>
-
-    <h2>1. Pencarian Gim (LIKE Manual)</h2>
     <form method="get" action="">
-        <label for="q">Kata kunci (judul, developer, genre, platform, atau rating):</label><br>
-        <input
-            type="text"
-            id="q"
-            name="q"
-            size="45"
-            value="<?= e($keyword) ?>"
-            placeholder="Contoh: Resident Evil, 13+, RPG, PC"
-        >
+        <label for="q">Cari Game:</label>
+        <input type="text" id="q" name="q" value="<?= e($keyword) ?>" placeholder="Judul, developer, platform, atau rating">
         <button type="submit">Cari</button>
-        <?php if ($keyword !== '' || $selectedSlug !== ''): ?>
+        <?php if ($keyword !== ''): ?>
             <a href="index.php">Reset</a>
         <?php endif; ?>
     </form>
 
-    <?php if ($selectedGame !== null): ?>
-        <hr>
-        <h2>Detail &amp; Rating Permainan</h2>
-        <table border="1" cellpadding="6" cellspacing="0">
-            <tr>
-                <th align="left">Judul</th>
-                <td><?= e($selectedGame['title']) ?></td>
-            </tr>
-            <tr>
-                <th align="left">Slug</th>
-                <td><?= e($selectedGame['slug']) ?></td>
-            </tr>
-            <tr>
-                <th align="left">Pengembang / Penerbit</th>
-                <td><?= e($selectedGame['developer']) ?> / <?= e($selectedGame['publisher']) ?></td>
-            </tr>
-            <tr>
-                <th align="left">Tahun Rilis</th>
-                <td><?= e((string) $selectedGame['release_year']) ?></td>
-            </tr>
-            <tr>
-                <th align="left">Genre</th>
-                <td><?= e($selectedGame['genre']) ?></td>
-            </tr>
-            <tr>
-                <th align="left">Platform</th>
-                <td><?= e($selectedGame['platforms']) ?></td>
-            </tr>
-            <tr>
-                <th align="left">Klasifikasi Usia</th>
-                <td><strong><?= e($selectedGame['age_rating']) ?></strong></td>
-            </tr>
-            <tr>
-                <th align="left">Deskriptor Konten</th>
-                <td><?= e($selectedGame['descriptors']) ?></td>
-            </tr>
-            <tr>
-                <th align="left">Alasan Penetapan Rating</th>
-                <td><?= e($selectedGame['rating_reason']) ?></td>
-            </tr>
-            <tr>
-                <th align="left">Kode Warna Sampul</th>
-                <td><?= e($selectedGame['cover_color']) ?></td>
-            </tr>
-        </table>
-    <?php endif; ?>
-
-    <hr>
-
-    <h2>2. Daftar Permainan (<?= count($games) ?> hasil)</h2>
     <?php if (count($games) === 0): ?>
-        <p>Tidak ada permainan yang cocok dengan kata kunci "<strong><?= e($keyword) ?></strong>".</p>
+        <p>Data tidak ditemukan.</p>
     <?php else: ?>
-        <table border="1" cellpadding="6" cellspacing="0" width="100%">
+        <table>
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Judul</th>
                     <th>Developer</th>
-                    <th>Publisher</th>
                     <th>Tahun</th>
-                    <th>Genre</th>
                     <th>Platform</th>
-                    <th>Rating Usia</th>
-                    <th>Deskriptor</th>
-                    <th>Alasan Rating</th>
-                    <th>Aksi</th>
+                    <th>Rating</th>
+                    <th>Alasan</th>
                 </tr>
             </thead>
             <tbody>
                 <?php foreach ($games as $game): ?>
                     <tr>
-                        <td><?= e((string) $game['id']) ?></td>
                         <td><?= e($game['title']) ?></td>
                         <td><?= e($game['developer']) ?></td>
-                        <td><?= e($game['publisher']) ?></td>
                         <td><?= e((string) $game['release_year']) ?></td>
-                        <td><?= e($game['genre']) ?></td>
                         <td><?= e($game['platforms']) ?></td>
-                        <td><strong><?= e($game['age_rating']) ?></strong></td>
-                        <td><?= e($game['descriptors']) ?></td>
+                        <td><?= e($game['age_rating']) ?></td>
                         <td><?= e($game['rating_reason']) ?></td>
-                        <td>
-                            <a href="?slug=<?= urlencode($game['slug']) ?><?= $keyword !== '' ? '&q=' . urlencode($keyword) : '' ?>">
-                                Detail
-                            </a>
-                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     <?php endif; ?>
-
-    <hr>
-
-    <h2>3. Edukasi Klasifikasi Usia IGRS</h2>
-    <table border="1" cellpadding="6" cellspacing="0">
-        <thead>
-            <tr>
-                <th>Kategori</th>
-                <th>Keterangan</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>SU</strong></td>
-                <td>Semua Umur — Aman dimainkan oleh seluruh kelompok usia tanpa konten sensitif.</td>
-            </tr>
-            <tr>
-                <td><strong>3+</strong></td>
-                <td>Usia 3 tahun ke atas — Konten ramah anak usia dini tanpa unsur kekerasan.</td>
-            </tr>
-            <tr>
-                <td><strong>7+</strong></td>
-                <td>Usia 7 tahun ke atas — Dapat mengandung kekerasan kartun ringan atau elemen fantasi sederhana.</td>
-            </tr>
-            <tr>
-                <td><strong>13+</strong></td>
-                <td>Usia 13 tahun ke atas — Dapat mengandung kekerasan fantasi/bersenjata ringan, interaksi daring, atau transaksi dalam gim.</td>
-            </tr>
-            <tr>
-                <td><strong>18+</strong></td>
-                <td>Usia 18 tahun ke atas — Khusus dewasa; dapat mengandung kekerasan intens, darah, bahasa kasar, atau tema dewasa.</td>
-            </tr>
-        </tbody>
-    </table>
 </body>
 </html>

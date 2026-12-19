@@ -53,6 +53,32 @@ INSERT INTO `games` (
   '#4a1c1c'
 ),
 (
+  'resident-evil-village',
+  'Resident Evil Village',
+  'Capcom',
+  'Capcom',
+  2021,
+  'Survival Horror',
+  'PC, PlayStation 5, PlayStation 4, Xbox Series X/S, Xbox One',
+  '18+',
+  'Menampilkan kekerasan brutal, darah, horor psikologis, dan bahasa kasar dewasa.',
+  'Kekerasan Intens, Darah & Gore, Bahasa Kasar',
+  '#3b2322'
+),
+(
+  'resident-evil-2-remake',
+  'Resident Evil 2 Remake',
+  'Capcom',
+  'Capcom',
+  2019,
+  'Survival Horror',
+  'PC, PlayStation 5, PlayStation 4, Xbox Series X/S, Xbox One',
+  '18+',
+  'Mengandung adegan gore eksplisit, kekerasan senjata, dan suasana horor intens.',
+  'Kekerasan Eksplisit, Darah & Gore, Horor',
+  '#2f1e1e'
+),
+(
   'genshin-impact',
   'Genshin Impact',
   'HoYoverse',
@@ -79,8 +105,8 @@ INSERT INTO `games` (
   '#8c2d38'
 ),
 (
-  'mobile-legends-bang-bang',
-  'Mobile Legends: Bang Bang',
+  'mobile-legends',
+  'Mobile Legends',
   'Moonton',
   'Moonton',
   2016,
@@ -131,19 +157,6 @@ INSERT INTO `games` (
   '#3a6ea5'
 ),
 (
-  'a-space-for-the-unbound',
-  'A Space for the Unbound',
-  'Mojiken Studio',
-  'Toge Productions',
-  2023,
-  'Adventure Narrative',
-  'PC, PlayStation 5, PlayStation 4, Xbox Series X/S, Nintendo Switch',
-  '13+',
-  'Mengangkat tema kesehatan mental, perundungan remaja, dan konflik emosional ringan.',
-  'Tema Emosional Remaja, Kekerasan Ringan',
-  '#6c4f70'
-),
-(
   'tetris-effect-connected',
   'Tetris Effect: Connected',
   'Monstars, Resonair',
@@ -155,17 +168,4 @@ INSERT INTO `games` (
   'Permainan puzzle abstrak yang aman dimainkan oleh semua kalangan usia tanpa konten sensitif.',
   'Tanpa Konten Sensitif',
   '#222a42'
-),
-(
-  'grand-theft-auto-v',
-  'Grand Theft Auto V',
-  'Rockstar North',
-  'Rockstar Games',
-  2013,
-  'Action Adventure',
-  'PC, PlayStation 5, PlayStation 4, Xbox Series X/S, Xbox One',
-  '18+',
-  'Mengandung kekerasan eksplisit, kriminalitas, bahasa kasar berat, dan konten dewasa.',
-  'Kekerasan Eksplisit, Bahasa Kasar, Konten Dewasa, Pembelian Dalam Gim',
-  '#334d3b'
 );
